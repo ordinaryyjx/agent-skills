@@ -1,6 +1,6 @@
 ﻿# Agent Skills
 
-一组可直接复用的通用型 Agent Skills，专注于解决大模型输出中的三个高频痛点：**废话注水与幻觉（`output-director`）**、**提示词写不准（`prompt-architect`）**、**方案盲区没人挑刺（`socratic-inquisitor`）**。
+一组可直接复用的通用型 Agent Skills，专注于解决大模型输出与协作中的四个高频痛点：**废话注水与幻觉（`output-director`）**、**提示词写不准（`prompt-architect`）**、**方案盲区没人挑刺（`socratic-inquisitor`）**、**踩过的反直觉大坑反复重演（`synthetic-scars`）**。
 
 遵循 `.agents/skills/` 规范，可直接接入 Antigravity 或其他支持 `SKILL.md` 规范的 Agent 工作区。
 
@@ -13,6 +13,7 @@
 | **[`output-director`](.agents/skills/output-director/SKILL.md)** | 消除客套废话、AI 腔和事实脑补 | 需要高密度技术分析、写 PRD/文档、或润色文章 | `/output-director`、“不要废话”、“直接给结论”、“去 AI 味”、“防脑补” |
 | **[`prompt-architect`](.agents/skills/prompt-architect/SKILL.md)** | 把模糊需求变成可控、防注入的生产级 Prompt | 编写/优化日常 Prompt、设计 Agent System Prompt、从好回答中逆向提炼模板、构建裁判打分标准 | `/prompt-architect`、“帮我写/优化一个 Prompt”、“提炼成模板” |
 | **[`socratic-inquisitor`](.agents/skills/socratic-inquisitor/SKILL.md)** | 打破模型顺从迎合，逼出方案死穴 | 审查商业计划、PRD、技术架构、代码逻辑、合同或重大决策 | `/socratic-review`、“挑刺”、“魔鬼代言人”、“找盲区” |
+| **[`synthetic-scars`](.agents/skills/synthetic-scars/SKILL.md)** | 沉淀反直觉踩坑教训，事前防呆避雷 | 刚排完雷/复盘需归档教训，或做核心实现、定方案、高风险决策前核对历史避雷记录 | `/synthetic-scars`、“记录踩坑”、“避雷归档”、“事前防呆” |
 
 ---
 
@@ -35,6 +36,12 @@
 - **带具体边界的反问**：不问“有没有性能问题”这种空话，而是给出具体恶劣条件与受损后果（例如：*“如果上游在 100ms 内重复推送 3 次相同请求，当前状态机没有幂等键，会在哪一步发生重复扣款？”*）。
 - **可控退出**：当你回复并明确追问“怎么改 / 给方案”时，自动退出质询模式切回正常解答。
 
+### 4. `synthetic-scars`（踩坑经验沉淀与事前防呆避雷引擎）
+- **准入分界**：只收“按直觉做看似没问题、但在真实边界极易踩雷或返工”的反直觉陷阱，拒绝把伤疤库塞成普通百科。
+- **精准脱敏与同题合并**：自动抹除个人隐私、密钥和内网信息，保留公开避雷对象；同主题坑位直接合并或以新替旧，防止碎片膨胀。
+- **两步按需过滤与过时核验**：检索时先看标题摘要筛掉无关项，只加载与当前动作直接相关的伤疤；若旧记录 `context` 前提已过时，联动 `output-director` 标出 `[待现场确认]` 提醒核实。
+- **跨环境存储**：优先使用已挂载的知识库工具（如 `basic-memory`），无 MCP 时自动回退到项目本地 `.agents/scars/` Markdown 文件。
+
 ---
 
 ## 快速接入
@@ -50,7 +57,8 @@ your-project/
     └── skills/
         ├── output-director/
         ├── prompt-architect/
-        └── socratic-inquisitor/
+        ├── socratic-inquisitor/
+        └── synthetic-scars/
 ```
 
 ### 方式二：作为 Git Submodule 引入
@@ -71,7 +79,10 @@ git submodule add https://github.com/ordinaryyjx/agent-skills.git .agents/skills
 │   ├── SKILL.md
 │   ├── references/rubric_eval.md
 │   └── tests/test_prompt_architect.py
-└── socratic-inquisitor/
+├── socratic-inquisitor/
+│   ├── SKILL.md
+│   └── tests/test_socratic_inquisitor.py
+└── synthetic-scars/
     ├── SKILL.md
-    └── tests/test_socratic_inquisitor.py
+    └── tests/test_synthetic_scars.py
 ```
