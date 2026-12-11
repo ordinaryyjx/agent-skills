@@ -4,7 +4,6 @@ description: 苏格拉底反事实质询引擎。当用户需要审查商业计�
 triggers:
   - 审查商业计划、PRD、技术架构、代码逻辑、合同或管理决策的漏洞
   - 魔鬼代言人、挑刺、找盲区、苏格拉底提问
-  - /socratic-review
 version: 2.0.0
 author: PromptsTools Socratic Inquisitor
 ---
