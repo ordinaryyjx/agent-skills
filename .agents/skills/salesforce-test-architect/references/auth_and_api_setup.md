@@ -146,8 +146,8 @@ export async function prepareAndOpenTarget() {
 
 /**
  * 独立清理函数：
- * - AI 全自动闪电验收时，可在 try ... finally 中自动调用；
- * - 输出直达链接由人工核对时，必须待用户确认核对完毕后再调用，切勿打印链接后立刻删除。
+ * - 测试记录默认保留，方便测试人员去 Sandbox 查看数据并核对；待用户确认后再调用此函数清理；
+ * - 仅当用户明确要求“测完自动清理”时，才放入 try ... finally 中自动调用。
  */
 export async function cleanupOpportunity(oppId: string, salesSession = getBusinessSession('sales_rep', 'qa-sandbox')) {
   await fetch(`${salesSession.instanceUrl}/services/data/v62.0/sobjects/Opportunity/${oppId}`, {
